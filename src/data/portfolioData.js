@@ -103,7 +103,7 @@ export const SKILL_CATEGORIES = [
       'Designing clean schemas and managing reliable persistent data across NoSQL and relational databases.',
     icon: 'Database',
     level: 'Proficient',
-    progress: 80,
+    
     skills: [
       'MongoDB',
       'Mongoose',
@@ -121,7 +121,7 @@ export const SKILL_CATEGORIES = [
       'Strong academic and practical foundation across web scripting, object-oriented, and query languages.',
     icon: 'Code2',
     level: 'Proficient',
-    progress: 84,
+    
     skills: [
       'JavaScript',
       'TypeScript',
@@ -140,7 +140,7 @@ export const SKILL_CATEGORIES = [
       'Crafting memorable visual identities, clean marketing assets, and balanced typographic compositions.',
     icon: 'Palette',
     level: 'Creative Craft',
-    progress: 88,
+    
     skills: [
       'Adobe Illustrator',
       'Adobe Photoshop',
@@ -159,7 +159,7 @@ export const SKILL_CATEGORIES = [
       'Translating user needs into intuitive wireframes, interactive prototypes, and scalable design systems.',
     icon: 'PenTool',
     level: 'Creative Craft',
-    progress: 85,
+
     skills: [
       'Figma',
       'Wireframing',
@@ -178,7 +178,7 @@ export const SKILL_CATEGORIES = [
       'Exploring intelligent web experiences, prompt engineering, and modern AI-assisted development workflows.',
     icon: 'Sparkles',
     level: 'Growing Interest',
-    progress: 74,
+    
     skills: [
       'LLM Integration',
       'Prompt Engineering',

@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -56,7 +57,7 @@ export default function SkillsSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1300px]">
-        {/* Reference-inspired monumental centered heading */}
+        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,9 +68,11 @@ export default function SkillsSection() {
           <span className="inline-block text-xs font-medium uppercase tracking-[0.42em] text-[#2dd4bf]">
             Capabilities &amp; Tools
           </span>
+
           <h2 className="heading-gradient mt-4 text-4xl font-medium uppercase tracking-tight sm:text-6xl lg:text-[4.5rem]">
             My Techstack
           </h2>
+
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
             A balanced blend of full-stack MERN engineering, relational databases,
             visual branding, UI/UX prototyping, and emerging AI workflows.
@@ -98,6 +101,7 @@ export default function SkillsSection() {
 
           {SKILL_CATEGORIES.map((category) => {
             const isSelected = selectedId === category.id;
+
             return (
               <button
                 key={category.id}
@@ -129,6 +133,7 @@ export default function SkillsSection() {
           <AnimatePresence mode="popLayout">
             {visibleCategories.map((category, idx) => {
               const Icon = ICON_MAP[category.icon] || Code2;
+
               return (
                 <motion.article
                   key={category.id}
@@ -136,45 +141,29 @@ export default function SkillsSection() {
                   initial={{ opacity: 0, y: 20, scale: 0.97 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: 0.4,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="glass-panel glass-panel-hover group flex h-full flex-col rounded-2xl p-6 sm:p-7"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2dd4bf]/25 bg-[#14b8a6]/10 text-[#2dd4bf] transition-transform duration-300 group-hover:scale-105">
-                      <Icon size={20} strokeWidth={1.8} />
-                    </div>
-                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5eead4]">
-                      {category.level}
-                    </span>
+                  {/* Category Icon */}
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#2dd4bf]/25 bg-[#14b8a6]/10 text-[#2dd4bf] transition-transform duration-300 group-hover:scale-105">
+                    <Icon size={20} strokeWidth={1.8} />
                   </div>
 
+                  {/* Category Title */}
                   <h3 className="mt-5 text-lg font-semibold tracking-tight text-white">
                     {category.title}
                   </h3>
+
+                  {/* Category Description */}
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">
                     {category.description}
                   </p>
 
-                  {/* Visual proficiency meter */}
-                  <div className="mt-5">
-                    <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium">
-                      <span className="uppercase tracking-[0.16em] text-slate-400">
-                        Proficiency
-                      </span>
-                      <span className="font-mono text-[#5eead4]">{category.progress}%</span>
-                    </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${category.progress}%` }}
-                        viewport={{ once: true, amount: 0.3 }}
-                        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-                        className="h-full rounded-full bg-gradient-to-r from-[#0d9488] via-[#14b8a6] to-[#5eead4]"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Skill tags */}
+                  {/* Skill Tags */}
                   <div className="mt-5 flex flex-wrap gap-2 pt-1">
                     {category.skills.map((skill) => (
                       <span
@@ -192,16 +181,18 @@ export default function SkillsSection() {
         </motion.div>
       </div>
 
-      {/* Subtle edge-to-edge stack marquee ribbon echoing reference techstack motion */}
+      {/* Technology Marquee */}
       <div className="relative mt-20 overflow-hidden border-y border-white/[0.06] py-5">
         <div
           className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#0a0e17] to-transparent"
           aria-hidden="true"
         />
+
         <div
           className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#0a0e17] to-transparent"
           aria-hidden="true"
         />
+
         <div className="animate-marquee items-center whitespace-nowrap">
           {[...CORE_MARQUEE_STACK, ...CORE_MARQUEE_STACK].map((item, i) => (
             <span
@@ -209,7 +200,10 @@ export default function SkillsSection() {
               className="mx-7 inline-flex items-center gap-7 text-sm font-medium uppercase tracking-[0.22em] text-slate-400"
             >
               <span>{item}</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2dd4bf]/60" aria-hidden="true" />
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[#2dd4bf]/60"
+                aria-hidden="true"
+              />
             </span>
           ))}
         </div>
